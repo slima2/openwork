@@ -21,8 +21,23 @@ What it does:
 - Starts **Den control plane** on port 8788 inside Docker with `PROVISIONER_MODE=stub`
 - Runs **Den migrations** automatically before the API starts
 - Starts the **OpenWork Cloud web app** on port 3005 inside Docker
+- Starts the **Landing site** on port 3000 inside Docker (replaces openworklabs.com locally)
 - Points the web app's auth + API proxy routes at the local Den service
 - Prints randomized host URLs so multiple stacks can run side by side
+
+### Quick start (Windows / macOS / Linux)
+
+From the repo root:
+
+```bash
+pnpm dev:local-docker
+```
+
+Or the legacy bash wrapper:
+
+```bash
+pnpm dev:den-docker
+```
 
 ### Demo org seed
 
@@ -55,7 +70,10 @@ Useful commands:
 
 Optional env vars (via `.env` or `export`):
 - `DEN_API_PORT` — host port to map to the Den control plane :8788
+- `DEN_LANDING_PORT` — host port to map to the landing site :3000
 - `DEN_WEB_PORT` — host port to map to the cloud web app :3005
+- `OPENWORK_LANDING_URL` — browser-facing landing origin (defaults to `http://localhost:<DEN_LANDING_PORT>`)
+- `OPENWORK_CLOUD_URL` — browser-facing cloud app origin (defaults to `http://localhost:<DEN_WEB_PORT>`)
 - `DEN_BETTER_AUTH_SECRET` — Better Auth secret (auto-generated if unset)
 - `DEN_PUBLIC_HOST` — host name/IP used for default auth URL + printed LAN/public URLs (defaults to your machine hostname)
 - `DEN_BETTER_AUTH_URL` — browser-facing auth base URL (defaults to `http://$DEN_PUBLIC_HOST:<DEN_WEB_PORT>`)

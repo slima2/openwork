@@ -4,22 +4,18 @@ import { homedir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const pnpmCmd = process.platform === "win32" ? "corepack.cmd" : "pnpm";
-const pnpmArgs = process.platform === "win32" ? ["pnpm"] : [];
 const scriptDir = dirname(fileURLToPath(import.meta.url));
-const tauriDebugDir = resolve(scriptDir, "../src-tauri/target/debug");
+const electronSidecarDir = resolve(scriptDir, "../resources/sidecars");
 const port = Number.parseInt(process.env.PORT ?? "", 10);
 const resolvedPort = Number.isFinite(port) && port > 0 ? port : 5173;
 const requestedTarget = process.argv[2] === "x64" ? "x64" : null;
 const hostArch = process.arch === "arm64" ? "arm64" : "x64";
 const targetArch = requestedTarget ?? hostArch;
-const tauriTarget = targetArch === "x64" && hostArch === "arm64" ? "x86_64-pc-windows-msvc" : null;
-const llvmBin = process.env.LLVM_BIN || "C:\\Program Files\\LLVM\\bin";
 
 const stopStaleSidecars = () => {
   if (process.platform !== "win32") return;
 
-  const targetDir = tauriDebugDir.replace(/\\/g, "\\\\");
+  const targetDir = electronSidecarDir.replace(/\\/g, "\\\\");
   const command = [
     `$targetDir = \"${targetDir}\"`,
     "$names = @('opencode.exe','openwork-server.exe','openwork-orchestrator.exe')",
@@ -40,9 +36,16 @@ const loadWindowsBuildEnv = () => {
     process.env.VSDEVCMD_PATH ||
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\Tools\\VsDevCmd.bat";
 
-  if (!existsSync(vsDevCmd)) return {};
+  if (!existsSync(vsDevCmd)) {
+    const vs2019 = "C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\Common7\\Tools\\VsDevCmd.bat";
+    if (!existsSync(vs2019)) return {};
+  }
 
-  const command = `\"${vsDevCmd}\" -arch=${targetArch} -host_arch=${hostArch} >nul && set`;
+  const vsDevCmdResolved = existsSync(vsDevCmd)
+    ? vsDevCmd
+    : "C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\Common7\\Tools\\VsDevCmd.bat";
+
+  const command = `\"${vsDevCmdResolved}\" -arch=${targetArch} -host_arch=${hostArch} >nul && set`;
   const result = spawnSync(process.env.ComSpec || "cmd.exe", ["/d", "/s", "/c", command], {
     encoding: "utf8",
   });
@@ -64,12 +67,11 @@ const loadWindowsBuildEnv = () => {
 
 const windowsBuildEnv = loadWindowsBuildEnv();
 stopStaleSidecars();
-const mergedPath = [
-  existsSync(llvmBin) ? llvmBin : null,
-  windowsBuildEnv.Path || windowsBuildEnv.PATH || process.env.Path || process.env.PATH || null,
-]
-  .filter(Boolean)
-  .join(";");
+
+const bunBin = resolve(homedir(), ".bun", "bin");
+const cargoBin = resolve(homedir(), ".cargo", "bin");
+const npmBin = resolve(homedir(), "AppData", "Roaming", "npm");
+const pathPrefixes = [bunBin, cargoBin, npmBin].filter((dir) => existsSync(dir));
 
 const env = {
   ...process.env,
@@ -80,41 +82,22 @@ const env = {
     `${homedir()}${process.platform === "win32" ? "\\" : "/"}.openwork${process.platform === "win32" ? "\\" : "/"}openwork-orchestrator-dev`,
   OPENWORK_USE_COREPACK_PNPM: "1",
   PORT: String(resolvedPort),
-  CC: process.env.CC || "clang",
-  CXX: process.env.CXX || "clang++",
-  CLANG_PATH: process.env.CLANG_PATH || (existsSync(llvmBin) ? `${llvmBin}\\clang.exe` : "clang"),
-  ...(tauriTarget
-    ? {
-        CC_x86_64_pc_windows_msvc: process.env.CC_x86_64_pc_windows_msvc || "clang",
-        TAURI_ENV_TARGET_TRIPLE: tauriTarget,
-        CARGO_BUILD_TARGET: tauriTarget,
-      }
-    : {
-        CC_aarch64_pc_windows_msvc: process.env.CC_aarch64_pc_windows_msvc || "clang",
-      }),
 };
 
+const basePath = process.env.Path || process.env.PATH || "";
+const mergedPath = [...pathPrefixes, windowsBuildEnv.Path || windowsBuildEnv.PATH || basePath]
+  .filter(Boolean)
+  .join(";");
 if (mergedPath) {
   env.PATH = mergedPath;
   env.Path = mergedPath;
 }
 
-const result = spawnSync(
-  pnpmCmd,
-  [
-    ...pnpmArgs,
-    "exec",
-    "tauri",
-    "dev",
-    ...(tauriTarget ? ["--target", tauriTarget] : []),
-    "--config",
-    "src-tauri/tauri.dev.conf.json",
-  ],
-  {
-    stdio: "inherit",
-    env,
-    shell: process.platform === "win32",
-  },
-);
+// Desktop shell is Electron (see electron-dev.mjs). Tauri src-tauri/ was removed.
+const electronDev = resolve(scriptDir, "electron-dev.mjs");
+const result = spawnSync(process.execPath, [electronDev], {
+  stdio: "inherit",
+  env,
+});
 
 process.exit(result.status ?? 1);

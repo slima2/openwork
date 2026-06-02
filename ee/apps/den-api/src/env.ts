@@ -37,6 +37,7 @@ const EnvSchema = z.object({
   WORKER_URL_TEMPLATE: z.string().optional(),
   WORKER_ACTIVITY_BASE_URL: z.string().optional(),
   OPENWORK_DAYTONA_ENV_PATH: z.string().optional(),
+  OPENWORK_LANDING_URL: z.string().optional(),
   RENDER_API_BASE: z.string().optional(),
   RENDER_API_KEY: z.string().optional(),
   RENDER_OWNER_ID: z.string().optional(),
@@ -174,6 +175,10 @@ export const env = {
   planetscale: planetscaleCredentials,
   betterAuthSecret: parsed.BETTER_AUTH_SECRET,
   betterAuthUrl: normalizeOrigin(parsed.BETTER_AUTH_URL),
+  landingUrl: normalizeOrigin(
+    optionalString(parsed.OPENWORK_LANDING_URL)
+      ?? (devMode ? "http://localhost:3000" : "https://openworklabs.com"),
+  ),
   mcpResourceUrl: optionalString(parsed.DEN_MCP_RESOURCE_URL)
     ? normalizeOrigin(parsed.DEN_MCP_RESOURCE_URL!)
     : devMode

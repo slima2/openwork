@@ -89,7 +89,7 @@ app.get(
     },
   }),
   (c) => {
-    return c.redirect("https://openworklabs.com", 302)
+    return c.redirect(env.landingUrl, 302)
   },
 )
 

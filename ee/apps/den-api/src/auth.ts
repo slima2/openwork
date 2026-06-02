@@ -239,6 +239,7 @@ export const auth = betterAuth({
   },
   emailAndPassword: {
     enabled: true,
+    minPasswordLength: env.devMode ? 4 : 8,
     autoSignIn: false,
     requireEmailVerification: true,
     revokeSessionsOnPasswordReset: true,

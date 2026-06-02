@@ -1,5 +1,7 @@
 import { LegalPage } from "../../components/legal-page";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "OpenWork — Privacy Policy",
   description: "Privacy policy for Different AI, doing business as OpenWork.",

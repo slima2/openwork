@@ -1,6 +1,10 @@
 "use client";
 
 import { ArrowUpRight, Cloud, Download, Shield } from "lucide-react";
+import {
+  OPENWORK_CLOUD_BILLING_URL,
+  OPENWORK_CLOUD_SIGNUP_URL,
+} from "../lib/openwork-urls";
 import { ResponsiveGrain } from "./responsive-grain";
 
 type PricingGridProps = {
@@ -24,7 +28,7 @@ type PricingCard = {
   isCustomPricing?: boolean;
 };
 
-const CLOUD_SIGNUP_URL = "https://app.openworklabs.com?mode=sign-up";
+const CLOUD_SIGNUP_URL = OPENWORK_CLOUD_SIGNUP_URL;
 
 function PricingCardView({ card }: { card: PricingCard }) {
   return (
@@ -130,7 +134,7 @@ export function PricingGrid(props: PricingGridProps) {
       price: "$50",
       priceSub: "per month",
       ctaLabel: "Start team plan",
-      href: "https://app.openworklabs.com/dashboard/billing",
+      href: OPENWORK_CLOUD_BILLING_URL,
       external: true,
       features: [
         { text: "5 seats included", icon: Cloud },

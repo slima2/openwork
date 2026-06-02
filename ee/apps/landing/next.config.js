@@ -6,6 +6,13 @@ const mintlifyOrigin = "https://differentai.mintlify.dev";
 const nextConfig = {
   reactStrictMode: true,
   transpilePackages: ["@openwork/email", "@openwork/ui"],
+  typescript: {
+    ignoreBuildErrors: process.env.OPENWORK_DEV_MODE === "1",
+  },
+  eslint: {
+    ignoreDuringBuilds: process.env.OPENWORK_DEV_MODE === "1",
+  },
+  staticPageGenerationTimeout: 180,
   async rewrites() {
     return [
       {

@@ -2,6 +2,7 @@ import "./globals.css";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import { BotIdClient } from "botid/client";
+import { OPENWORK_LANDING_URL } from "../lib/openwork-urls";
 import { WebMcpProvider } from "../components/webmcp-provider";
 import { StructuredData } from "../components/structured-data";
 
@@ -10,8 +11,8 @@ const organizationSchema = {
   "@type": "Organization",
   name: "OpenWork",
   legalName: "Different AI",
-  url: "https://openworklabs.com",
-  logo: "https://openworklabs.com/openwork-mark.svg",
+  url: OPENWORK_LANDING_URL,
+  logo: `${OPENWORK_LANDING_URL}/openwork-mark.svg`,
   sameAs: ["https://github.com/different-ai/openwork"]
 };
 
@@ -28,7 +29,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://openworklabs.com"),
+  metadataBase: new URL(OPENWORK_LANDING_URL),
   title: "OpenWork — Open source Claude Cowork alternative for teams",
   description:
     "Bring your own model and provider, wire in your tools and context, and ship reusable agent setups across your org — with guardrails built in.",

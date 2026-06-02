@@ -1,4 +1,8 @@
 import { DEN_WORKER_POLL_INTERVAL_MS } from "./CONSTS";
+import {
+  DEFAULT_AUTH_CALLBACK_URL,
+  OPENWORK_CLOUD_URL,
+} from "./openwork-urls";
 
 export type AuthMode = "sign-in" | "sign-up";
 export type SocialAuthProvider = "github" | "google";
@@ -246,7 +250,9 @@ export function deriveOnboardingWorkerName(user: AuthUser): string {
 
 export function getSocialCallbackUrl(): string {
   try {
-    const origin = typeof window !== "undefined" ? window.location.origin : OPENWORK_AUTH_CALLBACK_BASE_URL || "https://app.openworklabs.com";
+    const origin = typeof window !== "undefined"
+      ? window.location.origin
+      : OPENWORK_AUTH_CALLBACK_BASE_URL || DEFAULT_AUTH_CALLBACK_URL;
     const callbackUrl = new URL("/", origin);
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
@@ -259,7 +265,7 @@ export function getSocialCallbackUrl(): string {
     }
     return callbackUrl.toString();
   } catch {
-    return "https://app.openworklabs.com/";
+    return `${OPENWORK_CLOUD_URL}/`;
   }
 }
 

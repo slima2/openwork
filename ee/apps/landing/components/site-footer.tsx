@@ -1,4 +1,8 @@
 import Link from "next/link";
+import {
+  OPENWORK_CLOUD_URL,
+  OPENWORK_DOCS_URL,
+} from "../lib/openwork-urls";
 import { OpenCodeLogo } from "./opencode-logo";
 
 export function SiteFooter() {
@@ -18,7 +22,7 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-wrap items-center gap-4 md:gap-8">
-          <Link href="/docs" target="_blank" className="transition-colors hover:text-gray-800">
+          <Link href={OPENWORK_DOCS_URL} target="_blank" className="transition-colors hover:text-gray-800">
             Docs
           </Link>
           <Link href="/pricing" className="transition-colors hover:text-gray-800">
@@ -28,7 +32,7 @@ export function SiteFooter() {
             Desktop
           </Link>
           <a
-            href="https://app.openworklabs.com"
+            href={OPENWORK_CLOUD_URL}
             target="_blank"
             rel="noreferrer"
             className="transition-colors hover:text-gray-800"

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { OPENWORK_LANDING_URL } from "../lib/openwork-urls";
 
-const BASE_URL = "https://openworklabs.com";
+const BASE_URL = OPENWORK_LANDING_URL;
 
 const paths: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },

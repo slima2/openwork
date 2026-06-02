@@ -3,6 +3,9 @@ import { AnimatePresence, motion, useInView } from "framer-motion";
 import { ArrowRight, Users } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 
+import {
+  OPENWORK_CLOUD_SIGNUP_URL,
+} from "../lib/openwork-urls";
 import { LandingAppDemoPanel } from "./landing-app-demo-panel";
 import { LandingBackground } from "./landing-background";
 import { LandingCloudWorkersCard } from "./landing-cloud-workers-card";
@@ -28,7 +31,7 @@ const externalLinkProps = (href: string) =>
     ? { rel: "noreferrer", target: "_blank" as const }
     : {};
 
-const CLOUD_SIGNUP_URL = "https://app.openworklabs.com?mode=sign-up";
+const CLOUD_SIGNUP_URL = OPENWORK_CLOUD_SIGNUP_URL;
 
 export function LandingHome(props: Props) {
   const [activeDemoId, setActiveDemoId] = useState(defaultLandingDemoFlowId);

@@ -1,4 +1,5 @@
 import { render } from "@react-email/render"
+import type { ReactNode } from "react"
 import nodemailer from "nodemailer"
 import { Resend } from "resend"
 import { emailReplyTo, emailSubjects, type EmailTemplate, type EmailTemplateProps, renderEmailTemplate } from "./templates/index.js"
@@ -64,7 +65,7 @@ export async function sendEmail<Template extends EmailTemplate>(input: SendEmail
     return
   }
 
-  const component = renderEmailTemplate(input.template, input.props)
+  const component = renderEmailTemplate(input.template, input.props) as ReactNode
   const [html, text] = await Promise.all([
     render(component),
     render(component, { plainText: true }),

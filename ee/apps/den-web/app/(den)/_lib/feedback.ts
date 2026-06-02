@@ -1,4 +1,6 @@
-export const OPENWORK_FEEDBACK_URL = "https://openworklabs.com/feedback";
+import { OPENWORK_FEEDBACK_URL } from "./openwork-urls";
+
+export { OPENWORK_FEEDBACK_URL };
 
 export function buildDenFeedbackUrl(options?: {
   pathname?: string;

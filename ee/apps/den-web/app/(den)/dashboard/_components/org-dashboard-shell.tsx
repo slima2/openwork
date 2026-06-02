@@ -44,8 +44,7 @@ import {
 } from "../../_lib/den-org";
 import { useOrgDashboard } from "../_providers/org-dashboard-provider";
 import { buildDenFeedbackUrl } from "../../_lib/feedback";
-
-const OPENWORK_DOCS_URL = "https://openworklabs.com/docs";
+import { OPENWORK_DOCS_URL } from "../../_lib/openwork-urls";
 
 function OrgMark({ name }: { name: string }) {
   const initials = useMemo(() => {

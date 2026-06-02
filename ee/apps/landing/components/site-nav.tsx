@@ -3,6 +3,11 @@
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import {
+  OPENWORK_CLOUD_SIGNUP_URL,
+  OPENWORK_CLOUD_URL,
+  OPENWORK_DOCS_URL,
+} from "../lib/openwork-urls";
 import { OpenWorkMark } from "./openwork-mark";
 
 type Props = {
@@ -25,16 +30,16 @@ export function SiteNav(props: Props) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   const callHref = props.callUrl || "/enterprise#book";
-  const cloudSignupHref = "https://app.openworklabs.com?mode=sign-up";
+  const cloudSignupHref = OPENWORK_CLOUD_SIGNUP_URL;
   const mobilePrimaryHref = props.mobilePrimaryHref || cloudSignupHref;
   const mobilePrimaryLabel = props.mobilePrimaryLabel || "Get Started for free";
   const callExternal = /^https?:\/\//.test(callHref);
   const mobilePrimaryExternal = /^https?:\/\//.test(mobilePrimaryHref);
   const navItems = [
-    { href: "/docs", label: "Docs", key: "docs", newTab: true },
+    { href: OPENWORK_DOCS_URL, label: "Docs", key: "docs", newTab: true },
     { href: "/pricing", label: "Pricing", key: "pricing" },
     { href: "/download", label: "Desktop", key: "download" },
-    { href: "https://app.openworklabs.com", label: "Cloud", key: "cloud" },
+    { href: OPENWORK_CLOUD_URL, label: "Cloud", key: "cloud" },
     { href: "/enterprise", label: "Enterprise", key: "enterprise" }
   ] as const;
 

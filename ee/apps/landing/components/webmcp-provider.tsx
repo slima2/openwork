@@ -1,6 +1,13 @@
 "use client"
 
 import { useEffect } from "react"
+import {
+  OPENWORK_CLOUD_BILLING_URL,
+  OPENWORK_CLOUD_SIGNUP_URL,
+  OPENWORK_CLOUD_URL,
+  OPENWORK_FEEDBACK_URL,
+  OPENWORK_TRUST_URL,
+} from "../lib/openwork-urls"
 
 type ModelContext = {
   provideContext: (context: { tools: Tool[] }) => void | Promise<void>
@@ -15,13 +22,13 @@ type Tool = {
 
 const destinations: Record<string, string> = {
   home: "/",
-  download: "https://app.openworklabs.com?mode=sign-up",
+  download: OPENWORK_CLOUD_SIGNUP_URL,
   pricing: "/pricing",
   enterprise: "/enterprise",
-  cloud: "https://app.openworklabs.com",
+  cloud: OPENWORK_CLOUD_URL,
   docs: "/docs",
-  trust: "/trust",
-  feedback: "/feedback",
+  trust: OPENWORK_TRUST_URL,
+  feedback: OPENWORK_FEEDBACK_URL,
 }
 
 const pricingSummary = {
@@ -36,7 +43,7 @@ const pricingSummary = {
         "macOS, Windows, Linux downloads",
         "Bring your own provider keys",
       ],
-      cta: { label: "Get Started for free", href: "https://app.openworklabs.com?mode=sign-up" },
+      cta: { label: "Get Started for free", href: OPENWORK_CLOUD_SIGNUP_URL },
     },
     {
       id: "team-starter",
@@ -49,7 +56,7 @@ const pricingSummary = {
         "Skill Hub Manager",
         "Bring your own LLM keys, distributed to your team",
       ],
-      cta: { label: "Start team plan", href: "https://app.openworklabs.com/dashboard/billing" },
+      cta: { label: "Start team plan", href: OPENWORK_CLOUD_BILLING_URL },
     },
     {
       id: "enterprise",
@@ -68,18 +75,18 @@ const pricingSummary = {
 }
 
 const downloadLinks = {
-  page: "https://app.openworklabs.com?mode=sign-up",
+  page: OPENWORK_CLOUD_SIGNUP_URL,
   platforms: {
     macos: {
-      page: "https://app.openworklabs.com?mode=sign-up",
+      page: OPENWORK_CLOUD_SIGNUP_URL,
       note: "Sign up for OpenWork Cloud first, then use the guided desktop app access flow.",
     },
     windows: {
-      page: "https://app.openworklabs.com?mode=sign-up",
+      page: OPENWORK_CLOUD_SIGNUP_URL,
       note: "Sign up for OpenWork Cloud first, then use the guided desktop app access flow.",
     },
     linux: {
-      page: "https://app.openworklabs.com?mode=sign-up",
+      page: OPENWORK_CLOUD_SIGNUP_URL,
       note: "Sign up for OpenWork Cloud first, then use the guided desktop app access flow.",
     },
   },
@@ -89,7 +96,7 @@ const tools: Tool[] = [
   {
     name: "navigate_to",
     description:
-      "Navigate the current tab to a key section of openworklabs.com. Use this when the user expresses intent to view pricing, download, enterprise, cloud, docs, trust, or feedback.",
+      "Navigate the current tab to a key section of the OpenWork site. Use this when the user expresses intent to view pricing, download, enterprise, cloud, docs, trust, or feedback.",
     inputSchema: {
       type: "object",
       properties: {

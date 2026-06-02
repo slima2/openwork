@@ -53,14 +53,18 @@ const selectAsset = (
   );
 };
 
-const fetchJson = async <T,>(url: string): Promise<T | null> => {
+const fetchJson = async <T,>(url: string, timeoutMs = 8_000): Promise<T | null> => {
   try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
     const response = await fetch(url, {
       headers: {
         Accept: "application/vnd.github+json"
       },
+      signal: controller.signal,
       next: { revalidate: 60 * 60 }
     });
+    clearTimeout(timer);
 
     if (!response.ok) return null;
     return (await response.json()) as T;
@@ -69,7 +73,36 @@ const fetchJson = async <T,>(url: string): Promise<T | null> => {
   }
 };
 
+const devGithubFallback = () => ({
+  stars: "—",
+  releaseUrl: FALLBACK_RELEASE,
+  releaseTag: "",
+  downloads: {
+    macos: FALLBACK_RELEASE,
+    windows: FALLBACK_RELEASE,
+    linux: FALLBACK_RELEASE,
+  },
+  installers: {
+    macos: {
+      appleSilicon: FALLBACK_RELEASE,
+      intel: FALLBACK_RELEASE,
+    },
+    windows: {
+      x64: FALLBACK_RELEASE,
+    },
+    linux: {
+      appImageX64: FALLBACK_RELEASE,
+      appImageArm64: FALLBACK_RELEASE,
+      tarX64: FALLBACK_RELEASE,
+      tarArm64: FALLBACK_RELEASE,
+    },
+  },
+});
+
 export const getGithubData = async () => {
+  if (process.env.OPENWORK_DEV_MODE === "1") {
+    return devGithubFallback();
+  }
   // /releases/latest always returns the most recent non-draft, non-prerelease
   // release regardless of how many alpha/prerelease builds exist.  This avoids
   // the paginated list being flooded by alpha tags pushing stable releases out
